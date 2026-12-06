@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recall Deck - T Level Software Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121820;
+      --surface-card: #18222d;
+      --surface-hover: #1f2c3a;
+      --ink: #f0f4f8;
+      --muted: #8a99a8;
+      --line: #263545;
+      --accent-prog: #6366f1;
+      --accent-arch: #06b6d4;
+      --accent-data: #ec4899;
+      --accent: #6366f1;
+      --accent-ink: #ffffff;
+      --good: #10b981;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+      --display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --body: 'IBM Plex Sans', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-card: #f8fafc;
+      --surface-hover: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #cbd5e1;
+      --accent-prog: #4f46e5;
+      --accent-arch: #0891b2;
+      --accent-data: #db2777;
+      --accent: #4f46e5;
+      --accent-ink: #ffffff;
+      --good: #059669;
+      --bad: #dc2626;
+      --warn: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 15px;
+      line-height: 1.6;
+      padding-block: 20px 48px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 18px 24px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--ink) 30%, var(--muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .controls-top {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      font-family: var(--body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--surface-card);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .subject-picker {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      gap: 4px;
+    }
+
+    .subj-btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .subj-btn[data-subj="prog"].active { background: var(--accent-prog); color: #fff; }
+    .subj-btn[data-subj="arch"].active { background: var(--accent-arch); color: #fff; }
+    .subj-btn[data-subj="data"].active { background: var(--accent-data); color: #fff; }
+
+    .theme-toggle {
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      font: 600 0.95rem var(--body);
+      padding: 8px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+      border-radius: 6px 6px 0 0;
+    }
+
+    nav button[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .unit-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .unit-selector label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    select {
+      font: 500 0.85rem var(--mono);
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select:focus { border-color: var(--accent); }
+
+    /* FLASHCARD VIEW */
+    .card-container {
+      perspective: 1000px;
+      min-height: 320px;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px 28px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+      transition: transform 0.15s ease, border-color 0.2s;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-q {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.45rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .card-a {
+      border-top: 1px dashed var(--line);
+      padding-top: 16px;
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.6;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .card-hint {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      font: 600 0.95rem var(--body);
+      padding: 14px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-hover); }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn.miss { color: var(--bad); border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.05); }
+    .btn.miss:hover { background: rgba(239,68,68,0.15); }
+    .btn.hit { color: var(--good); border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.05); }
+    .btn.hit:hover { background: rgba(16,185,129,0.15); }
+
+    /* REVISION NOTES VIEW */
+    .notes-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .unit-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .unit-title {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .unit-spec-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .note-block {
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-block h4 {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .note-block p {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .note-block ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-block li {
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    /* QUIZ VIEW */
+    .quiz-container {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .quiz-q {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      font: 500 0.95rem var(--body);
+      color: var(--ink);
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .opt.right {
+      border-color: var(--good);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--good);
+    }
+
+    .opt.wrong {
+      border-color: var(--bad);
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--bad);
+    }
+
+    .opt-idx {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+
+    .explanation {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .explanation b { color: var(--accent); }
+
+    .score-summary {
+      text-align: center;
+      padding: 30px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .score-circle {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 3.5rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; align-items: flex-start; }
+      .nav-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Recall Deck</h1>
+        <span class="subtitle">T Level Software Engineering & Development</span>
+      </div>
+      <div class="controls-top">
+        <a href="index.html" class="back-btn">← Back to Portal</a>
+        <div class="subject-picker" id="subject-picker">
+          <button class="subj-btn active" data-subj="prog" onclick="switchSubject('prog')">Programming</button>
+          <button class="subj-btn" data-subj="arch" onclick="switchSubject('arch')">Architecture</button>
+          <button class="subj-btn" data-subj="data" onclick="switchSubject('data')">Databases</button>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">Dark Mode</button>
+      </div>
+    </header>
+
+    <div class="nav-bar">
+      <nav role="tablist" id="tabs">
+        <button id="tab-notes" aria-selected="true" onclick="switchTab('notes')">Detailed Notes</button>
+        <button id="tab-study" aria-selected="false" onclick="switchTab('study')">Flashcards</button>
+        <button id="tab-quiz" aria-selected="false" onclick="switchTab('quiz')">Practice Quiz</button>
+      </nav>
+
+      <div class="unit-selector">
+        <label for="unit-select">Unit:</label>
+        <select id="unit-select" onchange="switchUnit(this.value)"></select>
+      </div>
+    </div>
+
+    <main id="view"></main>
+  </div>
+
+  <script>
+    (function () {
+      var currentSubj = 'prog';
+      var currentUnit = 'all';
+      var currentTab = 'notes';
+      var flipped = false;
+      var flashIdx = 0;
+      var quizIdx = 0;
+      var quizSelected = null;
+      var quizScore = 0;
+      var isDark = true;
+
+      var SPEC_DATA = {
+        prog: {
+          title: "Software Programming & Development",
+          color: "#6366f1",
+          units: [
+            {
+              id: "p_fund",
+              code: "PROG1",
+              name: "Unit 1: Programming Fundamentals, OOP & Languages",
+              notes: [
+                {
+                  t: "Core Object-Oriented Programming (OOP) Principles",
+                  content: "Object-Oriented Programming (OOP) models real-world entities as objects containing data and methods. Essential principles include:",
+                  bullets: [
+                    "Encapsulation: Bundling data and methods into classes while hiding internal representation using access modifiers (private, public, protected). Languages like C# and Java enforce strict encapsulation.",
+                    "Inheritance: Creating new classes (subclasses) from existing ones (superclasses) to reuse code and establish taxonomies.",
+                    "Polymorphism: Allowing different classes to respond via unified method interfaces through overriding and overloading.",
+                    "Abstraction: Hiding internal complexity and exposing only necessary interfaces to simplify interaction."
+                  ]
+                },
+                {
+                  t: "Key Programming Languages in T Level Software Engineering",
+                  content: "The T Level curriculum covers several multi-paradigm programming languages suited for different software engineering tasks:",
+                  bullets: [
+                    "Python: A high-level, dynamically typed language known for readability, extensive standard libraries, and widespread use in automation, scripting, and backend development.",
+                    "C# (.NET): A strongly-typed, object-oriented language developed by Microsoft, heavily utilized in enterprise desktop apps, web APIs, and game development (Unity).",
+                    "Java: A robust, platform-independent, object-oriented language running on the Java Virtual Machine (JVM), common in enterprise backend systems.",
+                    "JavaScript & TypeScript: JavaScript powers client-side and server-side web scripting (Node.js), while TypeScript adds static typing to JavaScript for scalable enterprise web applications."
+                  ]
+                },
+                {
+                  t: "Advanced Data Structures & Algorithmic Complexity",
+                  content: "Optimizing code execution requires selecting appropriate data structures and analyzing algorithms via Big O notation:",
+                  bullets: [
+                    "Linear vs Non-Linear: Arrays and linked lists vs trees and graphs.",
+                    "Stacks & Queues: LIFO (Last In, First Out) for call stacks and FIFO (First In, First Out) for job scheduling.",
+                    "Big O Notation: Evaluating time and space efficiency as input size (n) scales (e.g., O(1), O(log n), O(n), O(n²))."
+                  ]
+                }
+              ],
+              cards: [
+                { q: "What is encapsulation in OOP?", a: "Bundling data and methods into a single class and restricting direct access using access modifiers." },
+                { q: "What is polymorphism?", a: "The ability of different classes to implement methods with the same name but different behaviors." },
+                { q: "What does LIFO stand for in data structures?", a: "Last In, First Out (used in Stacks)." },
+                { q: "What is the time complexity of Binary Search on a sorted array?", a: "O(log n)." },
+                { q: "What is inheritance?", a: "A mechanism where a child class derives attributes and methods from a parent class." },
+                { q: "What is abstraction?", a: "Hiding complex implementation details and exposing only necessary interfaces." },
+                { q: "What does FIFO stand for?", a: "First In, First Out (used in Queues)." },
+                { q: "What is a constructor?", a: "A special method used to initialize objects when they are instantiated from a class." },
+                { q: "What is recursion?", a: "A programming technique where a function calls itself to solve smaller instances of the same problem." },
+                { q: "What is source control?", a: "A system (like Git) that tracks and manages changes to software source code over time." },
+                { q: "What is Big O notation used for?", a: "To describe the performance or complexity of an algorithm as input size grows." },
+                { q: "What is a linked list?", a: "A linear data structure where elements are stored in nodes, and each node points to the next." },
+                { q: "What is method overloading?", a: "Defining multiple methods in the same class with the same name but different parameter signatures." },
+                { q: "What is method overriding?", a: "Providing a specific implementation of a method in a subclass that is already defined in its superclass." },
+                { q: "What is static typing?", a: "Checking variable types at compile-time rather than runtime (e.g., C#, Java)." },
+                { q: "What is dynamic typing?", a: "Checking variable types at runtime rather than compile-time (e.g., Python, JavaScript)." },
+                { q: "What is an interface?", a: "A contract defining a set of methods that a class must implement without providing method bodies." },
+                { q: "What is a binary tree?", a: "A tree data structure in which each node has at most two children (left and right)." },
+                { q: "What is a hash table?", a: "A data structure that implements an associative array abstract data type, mapping keys to values." },
+                { q: "What is a pointer or reference?", a: "A variable that stores the memory address of another value." },
+                { q: "What is exception handling?", a: "The process of responding to unwanted or unexpected events during program execution." },
+                { q: "What is a memory leak?", a: "A failure in a program to release allocated memory when it is no longer needed." },
+                { q: "What is garbage collection?", a: "Automatic memory management where unused objects are identified and cleared from memory." },
+                { q: "What is a compiler?", a: "Software that translates human-readable source code into machine code or bytecode all at once." },
+                { q: "What is an interpreter?", a: "Software that directly executes instructions written in a programming language line-by-line without prior compilation." }
+              ],
+              quiz: [
+                { q: "Which OOP principle hides internal state and requires interaction through methods?", opts: ["Inheritance", "Encapsulation", "Polymorphism", "Compilation"], ans: 1, exp: "Encapsulation restricts direct access and protects object state." },
+                { q: "What data structure operates on a Last In, First Out (LIFO) basis?", opts: ["Queue", "Stack", "Array", "Tree"], ans: 1, exp: "Stacks add and remove elements from the top (LIFO)." },
+                { q: "What is the time complexity of a standard Bubble Sort in the worst case?", opts: ["O(n)", "O(n log n)", "O(n²)", "O(1)"], ans: 2, exp: "Bubble sort compares adjacent elements iteratively, yielding O(n²)." },
+                { q: "Which search algorithm requires the dataset to be sorted beforehand?", opts: ["Linear search", "Binary search", "Sequential search", "Brute-force search"], ans: 1, exp: "Binary search repeatedly halves a sorted dataset." },
+                { q: "What does git commit do?", opts: ["Uploads code to remote server", "Saves a snapshot of staged changes locally", "Deletes repository branch", "Compiles code"], ans: 1, exp: "Commit records changes to the local repository history." },
+                { q: "What is the time complexity of accessing an element in an array by its index?", opts: ["O(n)", "O(log n)", "O(1)", "O(n²)"], ans: 2, exp: "Arrays allow direct memory access in constant time O(1)." },
+                { q: "What term describes a function calling itself?", opts: ["Iteration", "Recursion", "Encapsulation", "Polymorphism"], ans: 1, exp: "Recursion occurs when a function invokes itself with a base condition." },
+                { q: "What access modifier makes a class member accessible only within its own class?", opts: ["Public", "Protected", "Private", "Global"], ans: 2, exp: "Private members are strictly hidden outside their containing class." },
+                { q: "Which data structure operates on First In, First Out (FIFO)?", opts: ["Stack", "Queue", "Tree", "Graph"], ans: 1, exp: "Queues process items in the order they arrive (FIFO)." },
+                { q: "What is the primary role of a constructor method?", opts: ["To delete objects", "To initialize object attributes upon creation", "To compile code", "To connect databases"], ans: 1, exp: "Constructors set up initial state when instantiating objects." },
+                { q: "What does an abstract class allow developers to do?", opts: ["Instantiate objects directly", "Define common templates and enforce subclass implementations", "Prevent all inheritance", "Bypass compilation"], ans: 1, exp: "Abstract classes provide base structures and abstract methods for subclasses." },
+                { q: "What is method overloading?", opts: ["Same method name with different parameters in the same class", "Overriding parent methods", "Deleting old functions", "Calling recursive loops"], ans: 0, exp: "Overloading provides multiple methods with identical names but distinct signatures." },
+                { q: "What is a merge conflict in Git?", opts: ["Two branches edited the same line differently", "Internet disconnection", "Corrupted hard drive", "Syntax error in compiler"], ans: 0, exp: "Git cannot automatically reconcile conflicting edits on identical lines." },
+                { q: "What is garbage collection responsible for?", opts: ["Deleting unused code files", "Reclaiming memory occupied by unreachable objects", "Emptying recycle bin", "Formatting hard drives"], ans: 1, exp: "Garbage collectors automatically free up unreferenced memory." },
+                { q: "What is bytecode?", opts: ["Machine-level binary instructions", "Intermediate code executed by a virtual machine", "Raw text source code", "Cascading style sheets"], ans: 1, exp: "Bytecode is intermediate code (e.g., Java .class files) run on a VM." },
+                { q: "What is a pointer?", opts: ["A hardware input device", "A variable storing a memory address", "A compiler error", "A database table column"], ans: 1, exp: "Pointers hold memory addresses pointing to data locations." },
+                { q: "Which sort algorithm typically has O(n log n) average time complexity?", opts: ["Bubble sort", "Selection sort", "Merge sort", "Insertion sort"], ans: 2, exp: "Merge sort uses divide-and-conquer achieving O(n log n)." },
+                { q: "What is duck typing in programming languages?", opts: ["Checking object behavior rather than explicit inheritance/type", "Typing code very fast", "Using web scrapers", "Animal simulation"], ans: 0, exp: "Duck typing checks methods/properties rather than formal types." },
+                { q: "What is a deadlock?", opts: ["When two or more threads wait indefinitely for resources held by each other", "A server crash", "Broken firewall", "Deleted database"], ans: 0, exp: "Deadlocks freeze concurrent threads due to circular resource waiting." },
+                { q: "What is continuous integration?", opts: ["Merging code changes frequently into a shared repository", "Writing code without breaks", "Manual testing", "Permanent deployment"], ans: 0, exp: "CI automatically tests and merges code frequently." },
+                { q: "What is an IDE?", opts: ["Integrated Development Environment", "Internal Data Engine", "Interactive Display Element", "Internet Domain Extension"], ans: 0, exp: "IDEs provide comprehensive software development tools." },
+                { q: "What is a syntax error?", opts: ["Code violating the grammar rules of the programming language", "Logical calculation mistake", "Server outage", "Database corruption"], ans: 0, exp: "Syntax errors prevent code from compiling or parsing." },
+                { q: "What is a runtime error?", opts: ["An error occurring while the program is executing", "Typo in source code", "Failed compilation", "Slow internet"], ans: 0, exp: "Runtime errors happen during execution (e.g., division by zero)." },
+                { q: "What is polymorphism literal meaning?", opts: ["Many forms", "Single function", "Hidden code", "Fast speed"], ans: 0, exp: "Polymorphism translates to 'many forms' in Greek." },
+                { q: "What is a software library?", opts: ["A collection of pre-written code modules available for developers to use", "A building with programming books", "An operating system", "A hardware component"], ans: 0, exp: "Libraries provide reusable code packages." }
+              ]
+            }
+          ]
+        },
+        arch: {
+          title: "Software Architecture & Design",
+          color: "#06b6d4",
+          units: [
+            {
+              id: "a_sdlc",
+              code: "ARCH1",
+              name: "Unit 2: SDLC, Web Frameworks, Testing & Security",
+              notes: [
+                {
+                  t: "Software Development Life Cycle (SDLC) Frameworks",
+                  content: "Methodologies structure how software is planned, built, tested, and deployed across organizational lifecycles.",
+                  bullets: [
+                    "Waterfall Model: Sequential and linear phases (Requirements, Design, Implementation, Testing, Deployment). Rigid to scope changes.",
+                    "Agile Methodology: Iterative sprints emphasizing team collaboration, user feedback, and rapid adaptability.",
+                    "DevOps & CI/CD: Merges software development and IT operations to automate continuous integration, automated testing, and deployments."
+                  ]
+                },
+                {
+                  t: "Web & Front-End Languages in Software Engineering",
+                  content: "Building interactive user interfaces and web applications relies on fundamental web languages:",
+                  bullets: [
+                    "HTML5: Defines the structure, semantic elements, and layout of web pages.",
+                    "CSS3: Controls visual presentation, styling, responsiveness, and animations via Flexbox and Grid.",
+                    "JavaScript (ES6+): Enables dynamic client-side interactivity, DOM manipulation, asynchronous fetching (Promises/Async-Await), and modern frontend frameworks (React, Angular)."
+                  ]
+                },
+                {
+                  t: "Testing Strategies & Cybersecurity (OWASP)",
+                  content: "Ensuring high software quality and robust defense against web vulnerabilities:",
+                  bullets: [
+                    "Testing Levels: Unit, integration, system, and user acceptance testing (UAT).",
+                    "Testing Approaches: Black-box (functional specification) vs White-box (internal code logic).",
+                    "OWASP Top 10: Protecting applications from SQL injection, XSS, and broken authentication."
+                  ]
+                }
+              ],
+              cards: [
+                { q: "What is Agile development?", a: "An iterative approach focused on short sprints, continuous feedback, and flexibility." },
+                { q: "What is the difference between unit and integration testing?", a: "Unit tests check individual components; integration tests check how multiple components work together." },
+                { q: "What does CI/CD stand for?", a: "Continuous Integration / Continuous Deployment." },
+                { q: "What is SQL Injection?", a: "A security vulnerability where malicious SQL statements are inserted into input fields to manipulate databases." },
+                { q: "What is white-box testing?", a: "Testing software with full knowledge of the internal code structure and logic." },
+                { q: "What is black-box testing?", a: "Testing software functionality based on requirements without viewing internal code." },
+                { q: "What is a software requirement specification (SRS)?", a: "A document that describes what the software will do and how it will perform." },
+                { q: "What is refactoring?", a: "Restructuring existing computer code without changing its external behavior to improve readability and maintainability." },
+                { q: "What is version control branching?", a: "Creating a separate copy of code to develop features independently before merging." },
+                { q: "What is a pull request?", a: "A proposal to merge changes from one branch into another in a version control system." },
+                { q: "What is acceptance testing?", a: "Testing conducted to determine if the software satisfies user requirements and is ready for release." },
+                { q: "What is regression testing?", a: "Re-running functional and non-functional tests to ensure previously working software still performs after changes." },
+                { q: "What is penetration testing?", a: "Simulated cyberattacks against a computer system to check for exploitable vulnerabilities." },
+                { q: "What is Cross-Site Scripting (XSS)?", a: "A vulnerability enabling attackers to inject client-side scripts into web pages viewed by other users." },
+                { q: "What is multi-factor authentication (MFA)?", a: "An authentication method requiring two or more verification factors to gain access." },
+                { q: "What is encryption?", a: "The process of converting plaintext data into unreadable ciphertext to prevent unauthorized access." },
+                { q: "What is symmetric encryption?", a: "An encryption method where the same secret key is used for both encryption and decryption." },
+                { q: "What is asymmetric encryption?", a: "An encryption method using a key pair: a public key for encryption and a private key for decryption." },
+                { q: "What is a firewall?", a: "A network security system that monitors and controls incoming and outgoing network traffic." },
+                { q: "What is a monolithic architecture?", a: "A software design where all functional components are combined into a single unified program." },
+                { q: "What is a microservices architecture?", a: "An architectural style structuring an application as a collection of loosely coupled, independently deployable services." },
+                { q: "What is technical debt?", a: "The implied cost of additional rework caused by choosing an easy, short-term solution instead of a better long-term approach." },
+                { q: "What is usability testing?", a: "Evaluating how easy and intuitive software is to use with real representative users." },
+                { q: "What is load testing?", a: "Evaluating software performance under expected peak concurrent user loads." },
+                { q: "What is stress testing?", a: "Testing software beyond normal operational capacity to determine its breaking point." }
+              ],
+              quiz: [
+                { q: "Which SDLC model is characterized by sequential, non-overlapping phases?", opts: ["Agile", "Scrum", "Waterfall", "DevOps"], ans: 2, exp: "Waterfall follows a strict sequential flow." },
+                { q: "What type of testing evaluates individual functions or classes independently?", opts: ["System testing", "Unit testing", "Acceptance testing", "Beta testing"], ans: 1, exp: "Unit tests isolate individual code units." },
+                { q: "What is SQL injection primarily aimed at exploiting?", opts: ["Graphics cards", "Database security vulnerabilities", "Network routers", "Audio drivers"], ans: 1, exp: "SQL injection attacks database queries through unvalidated user inputs." },
+                { q: "What does CI stand for in DevOps pipelines?", opts: ["Continuous Integration", "Code Inspection", "Central Interface", "Compiled Instruction"], ans: 0, exp: "Continuous Integration automatically builds and tests code changes." },
+                { q: "What is code refactoring?", a: "Improving internal code structure without changing external functionality." },
+                { q: "Which testing approach tests code without knowing internal implementation details?", opts: ["White-box testing", "Black-box testing", "Glass-box testing", "Unit testing"], ans: 1, exp: "Black-box testing tests functionality strictly from external specifications." },
+                { q: "What is regression testing used for?", opts: ["Checking if recent code updates broke existing features", "Writing brand new code", "Measuring CPU speed", "Designing databases"], ans: 0, exp: "Regression tests confirm that existing functionality remains intact after edits." },
+                { q: "What is a major advantage of microservices over monolithic architecture?", opts: ["Services can be scaled and deployed independently", "Requires zero network traffic", "Simpler debugging", "Single codebase file"], ans: 0, exp: "Microservices allow modular, independent scaling and deployment." },
+                { q: "What does OWASP stand for?", opts: ["Open Web Application Security Project", "Online World Association of Software Programmers", "Operational Web Analysis Security Protocol", "Object Web Application Standard Process"], ans: 0, exp: "OWASP is a nonprofit foundation improving software security." },
+                { q: "What is asymmetric encryption characterized by?", opts: ["A public and private key pair", "A single shared secret key", "No keys required", "Password hashing only"], ans: 0, exp: "Asymmetric cryptography utilizes public/private key pairs." },
+                { q: "What is the purpose of a staging environment?", opts: ["To test code in a setting identical to production before release", "To write initial source code", "To store user passwords", "To archive old projects"], ans: 0, exp: "Staging environments mirror production for final pre-release testing." },
+                { q: "What is a Denial of Service (DoS) attack?", opts: ["Overwhelming a system with traffic to make it unavailable to users", "Stealing database credentials", "Injecting malware", "Encrypting files for ransom"], ans: 0, exp: "DoS attacks flood servers to disrupt normal service availability." },
+                { q: "What is acceptance testing performed by?", opts: ["End users or clients to verify system readiness", "Junior developers only", "Compilers", "Automated linters"], ans: 0, exp: "Acceptance tests ensure software meets user requirements." },
+                { q: "What is technical debt?", opts: ["Future rework costs from taking coding shortcuts", "Financial bank loans for startups", "Unpaid software licenses", "Server rental bills"], ans: 0, exp: "Technical debt accumulates when quick, suboptimal code fixes are chosen." },
+                { q: "What is a pull request?", opts: ["A request to merge code changes into a main branch", "Downloading software from the internet", "A database query", "An API call"], ans: 0, exp: "Pull requests facilitate code review before merging." },
+                { q: "What is continuous deployment?", opts: ["Automatically releasing every code change that passes tests directly to production", "Manual weekly releases", "Backing up data daily", "Compiling code offline"], ans: 0, exp: "Continuous deployment automates production releases." },
+                { q: "What is phishing?", opts: ["Social engineering attack tricking users into revealing sensitive data", "Catching bugs in code", "Network packet sniffing", "Database indexing"], ans: 0, exp: "Phishing uses deceptive communications to steal credentials." },
+                { q: "What is white-box testing?", opts: ["Testing with full knowledge of internal code structure", "Testing without code access", "Visual UI testing", "Hardware stress testing"], ans: 0, exp: "White-box testing inspects internal logic and paths." },
+                { q: "What is a sprint in Agile?", opts: ["A short, fixed time-period where a specific set of work must be completed", "A long 2-year project phase", "A compiler speed test", "Running debugging tools"], ans: 0, exp: "Sprints are time-boxed iterations (e.g., 2 weeks)." },
+                { q: "What is system testing?", opts: ["Testing the complete integrated software system as a whole", "Testing a single function", "Testing hardware voltage", "Writing documentation"], ans: 0, exp: "System testing evaluates end-to-end software behavior." },
+                { q: "What is Cross-Site Scripting (XSS)?", opts: ["Injecting malicious scripts into trusted websites viewed by other users", "SQL database corruption", "Server hardware failure", "Password cracking"], ans: 0, exp: "XSS executes unauthorized scripts in victims' browsers." },
+                { q: "What is a release candidate?", opts: ["A version of software ready for release unless significant bugs appear", "A job applicant interview", "An outdated code backup", "A compiler warning"], ans: 0, exp: "Release candidates are final testing builds prior to public launch." },
+                { q: "What is user acceptance testing (UAT)?", opts: ["Final testing phase where real users test software against requirements", "Unit testing by developers", "Security vulnerability scan", "Performance load test"], ans: 0, exp: "UAT ensures the system satisfies business user needs." },
+                { q: "What is threat modeling?", opts: ["A process for identifying potential security threats and mitigations", "Designing UI wireframes", "Testing server bandwidth", "Writing user stories"], ans: 0, exp: "Threat modeling analyzes application security risks proactively." },
+                { q: "What is containerization (e.g., Docker)?", opts: ["Packaging software with all dependencies to run reliably in any environment", "Physical hardware shipping", "Database normalization", "Code minification"], ans: 0, exp: "Containers bundle apps and dependencies for consistent execution." }
+              ]
+            }
+          ]
+        },
+        data: {
+          title: "Databases & Data Management",
+          color: "#ec4899",
+          units: [
+            {
+              id: "d_sql",
+              code: "DATA1",
+              name: "Unit 3: Relational Databases, SQL & Data Languages",
+              notes: [
+                {
+                  t: "Relational Database Design & Normalization",
+                  content: "Organizing data efficiently into tables to minimize redundancy, prevent anomalies, and ensure data integrity.",
+                  bullets: [
+                    "Primary & Foreign Keys: Primary keys uniquely identify each record in a table. Foreign keys establish relational links between tables.",
+                    "Normalization Forms (1NF, 2NF, 3NF): 1NF eliminates repeating groups; 2NF removes partial functional dependencies; 3NF removes transitive dependencies.",
+                    "Entity-Relationship (ER) Modeling: Visual diagrams mapping entities, attributes, and relationships (One-to-Many, Many-to-Many)."
+                  ]
+                },
+                {
+                  t: "Structured Query Language (SQL) Sublanguages",
+                  content: "SQL is structured into specific sublanguages used to define, query, and manage relational database management systems (RDBMS):",
+                  bullets: [
+                    "DDL (Data Definition Language): Commands like CREATE, ALTER, and DROP used to define and modify database schemas and tables.",
+                    "DML (Data Manipulation Language): Commands like SELECT, INSERT, UPDATE, and DELETE used to query and modify stored table records.",
+                    "DCL (Data Control Language) & TCL (Transaction Control Language): Commands like GRANT, REVOKE, COMMIT, and ROLLBACK managing user access privileges and ACID transaction states."
+                  ]
+                }
+              ],
+              cards: [
+                { q: "What is a primary key?", a: "A unique identifier for every record in a database table." },
+                { q: "What is a foreign key?", a: "A field in one table that references the primary key in another table." },
+                { q: "What does SQL stand for?", a: "Structured Query Language." },
+                { q: "What is database normalization?", a: "The process of organizing data to reduce redundancy and improve data integrity." },
+                { q: "What does an INNER JOIN do in SQL?", a: "Returns only the records that have matching values in both tables." },
+                { q: "What SQL command is used to retrieve data?", a: "SELECT" },
+                { q: "What is ACID compliance in databases?", a: "Atomicity, Consistency, Isolation, Durability (guarantees reliable database transactions)." },
+                { q: "What is a NoSQL database?", a: "A non-relational database designed for unstructured data and horizontal scalability." },
+                { q: "What is an index in a database?", a: "A data structure that improves the speed of data retrieval operations on a table." },
+                { q: "What does DBMS stand for?", a: "Database Management System." },
+                { q: "What is First Normal Form (1NF)?", a: "A relation where every attribute contains atomic (indivisible) values with no repeating groups." },
+                { q: "What is Second Normal Form (2NF)?", a: "Must be in 1NF and have no partial functional dependencies on a composite primary key." },
+                { q: "What is Third Normal Form (3NF)?", a: "Must be in 2NF and have no transitive dependencies between non-key attributes." },
+                { q: "What is a composite primary key?", a: "A primary key made by combining two or more columns to uniquely identify a record." },
+                { q: "What does an UPDATE statement do in SQL?", a: "Modifies existing records in a database table." },
+                { q: "What does a DELETE statement do in SQL?", a: "Removes existing records from a database table." },
+                { q: "What is a database transaction?", a: "A sequence of database operations executed as a single logical unit of work." },
+                { q: "What does Atomicity mean in ACID?", a: "All operations in a transaction complete successfully, or the entire transaction is rolled back." },
+                { q: "What does Consistency mean in ACID?", a: "Transactions bring the database from one valid state to another, maintaining all rules." },
+                { q: "What does Isolation mean in ACID?", a: "Concurrent transactions execute without interfering with each other." },
+                { q: "What does Durability mean in ACID?", a: "Once a transaction is committed, its changes are permanent even during system crashes." },
+                { q: "What is a LEFT JOIN in SQL?", a: "Returns all records from the left table, and matched records from the right table." },
+                { q: "What is a subquery?", a: "A query nested inside another SQL statement." },
+                { q: "What is data redundancy?", a: "The unnecessary duplication of data within a database system." },
+                { q: "What is an entity-relationship (ER) diagram?", a: "A visual model depicting entities, attributes, and relationships in a database." }
+              ],
+              quiz: [
+                { q: "Which SQL clause is used to filter records?", opts: ["ORDER BY", "WHERE", "GROUP BY", "SELECT"], ans: 1, exp: "The WHERE clause filters rows based on specified conditions." },
+                { q: "What type of key uniquely identifies each record in a table?", opts: ["Foreign key", "Primary key", "Composite key", "Secondary key"], ans: 1, exp: "Primary keys ensure uniqueness for every table row." },
+                { q: "What does ACID stand for in transaction processing?", opts: ["Atomicity, Consistency, Isolation, Durability", "Access, Control, Index, Data", "Array, Collection, Item, Directory", "Asynchronous, Cached, Indexed, Distributed"], ans: 0, exp: "ACID properties guarantee reliable transaction processing." },
+                { q: "Which SQL join returns all records from the left table and matched records from the right table?", opts: ["INNER JOIN", "LEFT JOIN", "CROSS JOIN", "FULL JOIN"], ans: 1, exp: "LEFT JOIN preserves all rows from the left table." },
+                { q: "What is the primary purpose of database normalization?", opts: ["To increase storage size", "To reduce data redundancy and anomalies", "To encrypt passwords", "To speed up internet connection"], ans: 1, exp: "Normalization removes duplicate data and prevents update anomalies." },
+                { q: "What does the SQL keyword GROUP BY do?", opts: ["Sorts rows alphabetically", "Groups rows sharing common values into summary rows", "Merges two tables", "Deletes duplicates"], ans: 1, exp: "GROUP BY aggregates rows sharing matching column values." },
+                { q: "Which normal form eliminates partial functional dependencies?", opts: ["1NF", "2NF", "3NF", "BCNF"], ans: 1, exp: "2NF requires 1NF and removes partial dependencies on composite keys." },
+                { q: "What is a foreign key used for?", opts: ["Uniquely identifying a table row", "Linking tables together by referencing another table's primary key", "Encrypting database backups", "Sorting query results"], ans: 1, exp: "Foreign keys enforce relational integrity across tables." },
+                { q: "What does an SQL INSERT INTO statement do?", opts: ["Retrieves records", "Adds new rows of data into a table", "Deletes tables", "Modifies columns"], ans: 1, exp: "INSERT INTO populates tables with new data records." },
+                { q: "What is data atomicity in transactions?", opts: ["Transactions execute entirely or not at all", "Data is stored as atoms", "Fast query speed", "Encrypted columns"], ans: 0, exp: "Atomicity ensures all-or-nothing execution." },
+                { q: "What is a database index?", opts: ["A structure speeding up data retrieval queries", "An index of table names", "A user password list", "A backup log"], ans: 0, exp: "Indexes accelerate data lookup at the cost of write overhead." },
+                { q: "What does a RIGHT JOIN return?", opts: ["All records from the right table and matched records from the left table", "Only unmatched rows", "Random rows", "Left table only"], ans: 0, exp: "RIGHT JOIN preserves all rows from the right table." },
+                { q: "What is a candidate key?", opts: ["A column or set of columns that can uniquely identify a record", "A user login", "A foreign key link", "A primary key index"], ans: 0, exp: "Candidate keys are potential primary keys." },
+                { q: "What is a NoSQL database optimized for?", opts: ["Unstructured data and horizontal scalability", "Strict relational schemas", "Executing complex SQL joins", "Spreadsheet editing"], ans: 0, exp: "NoSQL databases handle flexible, unstructured data efficiently." },
+                { q: "What does SQL HAVING clause do?", opts: ["Filters groups created by GROUP BY", "Filters individual rows before grouping", "Sorts table data", "Joins tables"], ans: 0, exp: "HAVING filters aggregated groups (unlike WHERE which filters rows)." },
+                { q: "What is a transitive dependency?", opts: ["When a non-prime attribute depends on another non-prime attribute", "Primary key link", "Table join", "Data encryption"], ans: 0, exp: "Transitive dependencies violate 3NF." },
+                { q: "What is a database schema?", opts: ["The structural blueprint of a database", "A query error", "Backup software", "User permissions"], ans: 0, exp: "Schemas define tables, fields, relationships, and constraints." },
+                { q: "What is an update anomaly?", opts: ["Data inconsistency arising from redundant data updates", "Server crash", "Syntax error", "Slow network"], ans: 0, exp: "Update anomalies occur when redundant data is partially updated." },
+                { q: "What does the SQL DISTINCT keyword do?", opts: ["Removes duplicate rows from query results", "Sorts data", "Counts rows", "Filters nulls"], ans: 0, exp: "DISTINCT filters out duplicate records in result sets." },
+                { q: "What is a composite key?", opts: ["A primary key composed of two or more columns", "A single integer key", "A foreign key", "An encrypted key"], ans: 0, exp: "Composite keys use multiple columns for unique identification." },
+                { q: "What is a deadlock in databases?", opts: ["Two transactions waiting on locks held by each other", "Corrupted disk drive", "Full memory", "Disconnected cable"], ans: 0, exp: "Deadlocks occur during conflicting concurrent row locks." },
+                { q: "What is SQL COUNT() function used for?", opts: ["Counting the number of rows matching criteria", "Adding numbers", "Averaging columns", "Finding maximum values"], ans: 0, exp: "COUNT() returns the number of matching rows." },
+                { q: "What is a relational database?", opts: ["A database storing data in tables with rows and columns", "A social networking app", "File storage folder", "Email archive"], ans: 0, exp: "Relational databases organize data into related tables." },
+                { q: "What is a view in SQL?", opts: ["A virtual table based on the result-set of an SQL query", "A physical backup file", "A user interface screen", "Error log"], ans: 0, exp: "Views present stored query results as virtual tables." },
+                { q: "What is referential integrity?", opts: ["A rule ensuring foreign key values always point to valid primary keys", "Fast internet connection", "Data encryption", "User authentication"], ans: 0, exp: "Referential integrity prevents orphan records in relationships." }
+              ]
+            }
+          ]
+        }
+      };
+
+      window.toggleTheme = function () {
+        isDark = !isDark;
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          document.getElementById('theme-btn').innerText = 'Dark Mode';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.getElementById('theme-btn').innerText = 'Light Mode';
+        }
+      };
+
+      window.switchSubject = function (subjKey) {
+        currentSubj = subjKey;
+        currentUnit = 'all';
+        flashIdx = 0;
+        quizIdx = 0;
+        quizSelected = null;
+        quizScore = 0;
+        flipped = false;
+
+        document.querySelectorAll('.subj-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-subj') === subjKey);
+        });
+
+        document.documentElement.style.setProperty('--accent', SPEC_DATA[subjKey].color);
+        updateUnitDropdown();
+        render();
+      };
+
+      window.switchUnit = function (unitVal) {
+        currentUnit = unitVal;
+        flashIdx = 0;
+        quizIdx = 0;
+        quizSelected = null;
+        quizScore = 0;
+        flipped = false;
+        render();
+      };
+
+      window.switchTab = function (tabKey) {
+        currentTab = tabKey;
+        flipped = false;
+        document.querySelectorAll('nav button').forEach(function (btn) {
+          btn.setAttribute('aria-selected', btn.id === 'tab-' + tabKey);
+        });
+        render();
+      };
+
+      function updateUnitDropdown() {
+        var select = document.getElementById('unit-select');
+        var html = '<option value="all">All Units (' + currentSubj.toUpperCase() + ')</option>';
+        SPEC_DATA[currentSubj].units.forEach(function (u) {
+          html += '<option value="' + u.id + '">' + u.name + '</option>';
+        });
+        select.innerHTML = html;
+        select.value = currentUnit;
+      }
+
+      function getFilteredUnits() {
+        var units = SPEC_DATA[currentSubj].units;
+        if (currentUnit === 'all') return units;
+        return units.filter(function (u) { return u.id === currentUnit; });
+      }
+
+      function getFilteredCards() {
+        var list = [];
+        getFilteredUnits().forEach(function (u) {
+          u.cards.forEach(function (c) {
+            list.push({ unitName: u.name, q: c.q, a: c.a });
+          });
+        });
+        return list;
+      }
+
+      function getFilteredQuiz() {
+        var list = [];
+        getFilteredUnits().forEach(function (u) {
+          if (u.quiz) {
+            u.quiz.forEach(function (q) {
+              list.push({ unitName: u.name, q: q.q, opts: q.opts, ans: q.ans, exp: q.exp });
+            });
+          }
+        });
+        return list;
+      }
+
+      function renderNotes() {
+        var units = getFilteredUnits();
+        var html = '<div class="notes-container">';
+        units.forEach(function (u) {
+          html += '<div class="unit-panel">';
+          html += '<div class="unit-title"><span>' + u.name + '</span><span class="unit-spec-tag">T Level Software Engineering</span></div>';
+          u.notes.forEach(function (n) {
+            html += '<div class="note-block">';
+            html += '<h4>' + n.t + '</h4>';
+            if (n.content) html += '<p>' + n.content + '</p>';
+            if (n.bullets && n.bullets.length) {
+              html += '<ul>';
+              n.bullets.forEach(function (b) {
+                html += '<li>' + b + '</li>';
+              });
+              html += '</ul>';
+            }
+            html += '</div>';
+          });
+          html += '</div>';
+        });
+        html += '</div>';
+        return html;
+      }
+
+      function renderStudy() {
+        var cards = getFilteredCards();
+        if (cards.length === 0) return '<div class="unit-panel">No flashcards available for this filter.</div>';
+
+        var c = cards[flashIdx % cards.length];
+        var html = '<div class="card-container">';
+        html += '<div class="card" onclick="flipCard()">';
+        html += '<div class="card-head"><span>' + c.unitName + '</span><span>Card ' + (flashIdx + 1) + ' of ' + cards.length + '</span></div>';
+        html += '<div class="card-body">';
+        html += '<div class="card-q">' + c.q + '</div>';
+        if (flipped) {
+          html += '<div class="card-a">' + c.a + '</div>';
+        }
+        html += '</div>';
+        html += '<div class="card-hint">' + (flipped ? '✓ Tap card to flip back' : '💡 Tap card to reveal answer') + '</div>';
+        html += '</div>';
+        html += '</div>';
+
+        html += '<div class="actions">';
+        html += '<button class="btn miss" onclick="nextCard(event, false)">❌ Need Practice</button>';
+        html += '<button class="btn hit" onclick="nextCard(event, true)">✅ Got It!</button>';
+        html += '</div>';
+        return html;
+      }
+
+      window.flipCard = function () {
+        flipped = !flipped;
+        render();
+      };
+
+      window.nextCard = function (e, hit) {
+        if (e) e.stopPropagation();
+        flipped = false;
+        flashIdx++;
+        render();
+      };
+
+      function renderQuiz() {
+        var quizList = getFilteredQuiz();
+        if (quizList.length === 0) return '<div class="unit-panel">No quiz questions available for this unit filter.</div>';
+
+        if (quizIdx >= quizList.length) {
+          var html = '<div class="quiz-container"><div class="score-summary">';
+          html += '<h2>Quiz Completed!</h2>';
+          html += '<div class="score-circle">' + quizScore + ' / ' + quizList.length + '</div>';
+          html += '<p>Great job reviewing your T Level Software Engineering material!</p>';
+          html += '<button class="btn primary" onclick="resetQuiz()">Restart Quiz</button>';
+          html += '</div></div>';
+          return html;
+        }
+
+        var q = quizList[quizIdx];
+        var html = '<div class="quiz-container">';
+        html += '<div class="quiz-header"><span>' + q.unitName + '</span><span>Question ' + (quizIdx + 1) + ' of ' + quizList.length + '</span></div>';
+        html += '<div class="quiz-q">' + q.q + '</div>';
+        html += '<div class="opts">';
+        q.opts.forEach(function (opt, idx) {
+          var cls = 'opt';
+          if (quizSelected !== null) {
+            if (idx === q.ans) cls += ' right';
+            else if (idx === quizSelected) cls += ' wrong';
+          }
+          html += '<button class="' + cls + '" ' + (quizSelected !== null ? 'disabled' : '') + ' onclick="selectQuizOpt(' + idx + ')">';
+          html += '<span class="opt-idx">' + String.fromCharCode(65 + idx) + '</span>';
+          html += '<span>' + opt + '</span>';
+          html += '</button>';
+        });
+        html += '</div>';
+
+        if (quizSelected !== null) {
+          html += '<div class="explanation"><b>Explanation:</b> ' + q.exp + '</div>';
+          html += '<button class="btn primary" style="margin-top:10px;" onclick="nextQuizQ()">Next Question →</button>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      window.selectQuizOpt = function (idx) {
+        quizSelected = idx;
+        if (idx === getFilteredQuiz()[quizIdx].ans) quizScore++;
+        render();
+      };
+
+      window.nextQuizQ = function () {
+        quizIdx++;
+        quizSelected = null;
+        render();
+      };
+
+      window.resetQuiz = function () {
+        quizIdx = 0;
+        quizSelected = null;
+        quizScore = 0;
+        render();
+      };
+
+      function render() {
+        var main = document.getElementById('view');
+        if (currentTab === 'notes') main.innerHTML = renderNotes();
+        else if (currentTab === 'study') main.innerHTML = renderStudy();
+        else if (currentTab === 'quiz') main.innerHTML = renderQuiz();
+      }
+
+      updateUnitDropdown();
+      render();
+    })();
+  </script>
+</body>
+</html>
